@@ -18,7 +18,7 @@
 
 ## 检查脚本
 
-- 中文成稿用 `scripts/tone_lint.py`，英文成稿用 `scripts/tone_lint_en.py`，中英混排的文件两个都跑。两个脚本都只给出提示，是否修改结合语境决定。
+- 中文成稿用 `scripts/tone_lint_zh.py`（包含原作者 `tone_lint.py` 的全部规则和本项目补充的规则），英文成稿用 `scripts/tone_lint_en.py`，中英混排的文件两个都跑。两个脚本都只给出提示，是否修改结合语境决定。
 
 ## 忽略与改为
 

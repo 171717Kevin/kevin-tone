@@ -47,13 +47,14 @@ My own rules live in `skills/oil-tone/references/overrides.md` and take priority
 
 ## Lint script
 
-The skill includes two lint scripts that use only the Python standard library. They flag clichés and exaggerated wording for review and never rewrite text:
+The skill includes three lint scripts that use only the Python standard library. They flag clichés and exaggerated wording for review and never rewrite text:
 
-- `tone_lint.py` checks Chinese and comes from the original project.
+- `tone_lint.py` checks Chinese and comes unchanged from the original project.
+- `tone_lint_zh.py` checks Chinese with all the original rules plus extra checks for grand claims, bureaucratic and marketing phrasing, slogan endings, nominalized verbs, translated-sounding connectors, model residue, and self-introduction clichés. The extra rules draw on [qu-ai-wei](https://github.com/LifelongLazyLearner/qu-ai-wei), [humanizer-zh](https://github.com/ai-zixun/humanizer-zh) and [hanyu-skill](https://github.com/694410194/hanyu-skill), and keep only low-noise phrases.
 - `tone_lint_en.py` checks English and is new in this project. Its rules draw on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [write-good](https://github.com/btford/write-good) and [proselint](https://github.com/amperser/proselint): inflated significance, common AI words such as `delve`, vague attribution, chat residue, and self-description clichés.
 
 ```bash
-python3 ~/.claude/skills/kevin-tone/scripts/tone_lint.py draft.md
+python3 ~/.claude/skills/kevin-tone/scripts/tone_lint_zh.py draft.md
 python3 ~/.claude/skills/kevin-tone/scripts/tone_lint_en.py draft.md
 python3 ~/.claude/skills/kevin-tone/scripts/tone_lint_en.py --self-test
 ```

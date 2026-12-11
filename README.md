@@ -50,14 +50,18 @@ ln -s ~/Projects/kevin-tone/skills/oil-tone ~/.codex/skills/kevin-tone
 
 ## 检查脚本
 
-Skill 自带一个只用 Python 标准库的检查脚本，会标出值得复核的中文套话和夸张词，不会自动改写：
+Skill 自带两个只用 Python 标准库的检查脚本，会标出值得复核的套话和夸张词，不会自动改写：
+
+- `tone_lint.py` 检查中文，来自原作者。
+- `tone_lint_en.py` 检查英文，是本项目新增的，规则参考了维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)、[write-good](https://github.com/btford/write-good) 和 [proselint](https://github.com/amperser/proselint)，比如空泛的重要性说法、`delve` 这类常见 AI 用词、模糊归因、聊天残留和自我介绍里的套话。
 
 ```bash
 python3 ~/.claude/skills/kevin-tone/scripts/tone_lint.py draft.md
-python3 ~/.claude/skills/kevin-tone/scripts/tone_lint.py --self-test
+python3 ~/.claude/skills/kevin-tone/scripts/tone_lint_en.py draft.md
+python3 ~/.claude/skills/kevin-tone/scripts/tone_lint_en.py --self-test
 ```
 
-脚本只检查中文，也不能判断事实是否可靠，最终仍以通读为准。
+脚本不能判断事实是否可靠，最终仍以通读为准。
 
 ## 仓库结构
 
@@ -66,7 +70,8 @@ kevin-tone/
 ├── skills/oil-tone/
 │   ├── agents/openai.yaml        # Codex 显示名和默认提示
 │   ├── references/overrides.md   # 我的自定义规则
-│   ├── scripts/tone_lint.py      # 检查脚本
+│   ├── scripts/tone_lint.py      # 中文检查脚本
+│   ├── scripts/tone_lint_en.py   # 英文检查脚本
 │   └── SKILL.md                  # 原作者的写作规范
 ├── LICENSE
 ├── README.md

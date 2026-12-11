@@ -47,14 +47,18 @@ My own rules live in `skills/oil-tone/references/overrides.md` and take priority
 
 ## Lint script
 
-The skill includes a lint script that uses only the Python standard library. It flags Chinese clichés and exaggerated words for review and never rewrites text:
+The skill includes two lint scripts that use only the Python standard library. They flag clichés and exaggerated wording for review and never rewrite text:
+
+- `tone_lint.py` checks Chinese and comes from the original project.
+- `tone_lint_en.py` checks English and is new in this project. Its rules draw on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [write-good](https://github.com/btford/write-good) and [proselint](https://github.com/amperser/proselint): inflated significance, common AI words such as `delve`, vague attribution, chat residue, and self-description clichés.
 
 ```bash
 python3 ~/.claude/skills/kevin-tone/scripts/tone_lint.py draft.md
-python3 ~/.claude/skills/kevin-tone/scripts/tone_lint.py --self-test
+python3 ~/.claude/skills/kevin-tone/scripts/tone_lint_en.py draft.md
+python3 ~/.claude/skills/kevin-tone/scripts/tone_lint_en.py --self-test
 ```
 
-The script only checks Chinese text and cannot verify facts; a full read-through is still the final check.
+Neither script can verify facts; a full read-through is still the final check.
 
 ## License
 

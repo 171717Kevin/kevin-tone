@@ -16,6 +16,10 @@
 
 - 不提 oil-ui、oil-ui-pro、Oil Studio、oil-cli 等原作者的其他产品，不给出 oiloil.org 的链接。
 
+## 检查脚本
+
+- 中文成稿用 `scripts/tone_lint.py`，英文成稿用 `scripts/tone_lint_en.py`，中英混排的文件两个都跑。两个脚本都只给出提示，是否修改结合语境决定。
+
 ## 忽略与改为
 
 删减或调整作者规则时写在这里，格式：`忽略：SKILL.md「原规则摘要」` 或 `改为：……`。目前没有。

@@ -1,146 +1,78 @@
-<p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="oil-tone：让 AI 文案保持真实、平实、完整和易读">
-</p>
+# kevin-tone
 
-为中文或英文文案提供自然、易读、通顺、清楚的写作规范，同时守住事实边界。适用于博客、演讲稿、PPT 文案、网站与产品介绍、个人简介、公众号和社交帖子。规则有明确倾向，但不会要求所有内容套用同一种结构。
+中文 | [English](./README.en.md)
 
-## 修改效果
+kevin-tone 是一个写作规范 Skill，帮 AI 把中文或英文文案写得自然、易读、通顺、清楚，同时不编造事实。适用于博客、口播、演讲稿、PPT 文案、网站与产品介绍、个人简介、公众号和社交帖子。
 
-| 常见写法 | oil-tone 的处理 |
-| --- | --- |
-| `主流 AI Coding Agent：先选工作方式` | `主流 AI Coding Agent 的工作方式` |
-| `单文件 HTML 的结构：简单，但不随意` | `单文件 HTML 的基本结构` |
-| `先把流程搞顺` | 说明需要检查、修改或确认的具体对象 |
-| `真正重要的是，我们理解了工具的边界` | 内容说明完成后直接结束 |
-
-这些修改不是为了把句子统一改短，而是删除材料没有支持的态度、节奏和升华，让标题与正文继续提供有效信息。
+本项目基于 [oil-oil/oil-tone](https://github.com/oil-oil/oil-tone) 修改，按 MIT 协议使用。
 
 ## 它会检查什么
 
-- 事实是否来自现有材料，整理访谈或口述底稿时是否守住封闭事实源，第一人称内容是否有依据。
-- 面向读者时，是否根据情况自然使用“我们”或“大家”。
-- 动词和对象是否准确，是否用日常自然表达替代装腔词、伪造短视频俚语、绕弯比喻、过度拟人和 `搞顺`、`跑起来` 等含糊动作。
-- 句子语法、因果关系和操作过程是否完整，是否消除了英文直译腔、README 书面翻译腔和高频 `不是 A，而是 B` 模板对仗句式。
-- “的”“了”等虚词是否为了压缩或显得书面而被删掉；是否结合语境保留，而不是机械增删。
-- 段落呼吸、章节递进与列表结构是否清晰：是否控制自然段和单条列表长度、合并同义重复要点，避免跨节重复。
-- 标题是否直接说明内容，而不是写冒号长句或自行制造文案感。
-- 局部删改后是否同步核查标题、摘要、总结和关联位置，避免前后口径不一致。
-- 是否出现自我标榜、虚构问答、夸张推销与绝对判断、固定开场、空泛重要性、模糊归因、聊天残留和通用乐观结尾等常见 AI 表达。
+- 事实是否来自现有材料，第一人称经历是否有依据。
+- 用词是否是日常会说的话，有没有装腔词、生造俚语、绕弯比喻和含糊动作。
+- 句子和段落的因果、步骤是否完整，有没有英文直译腔和“不是 A，而是 B”这类模板句。
+- “的”“了”等虚词是否为了压缩或显得书面被删掉。
+- 标题是否直接说明内容，段落和列表是否过长、是否重复。
+- 局部改动后，标题、摘要和总结是否还和正文一致。
 
 ## 安装
 
-仓库中的 Skill 位于 `skills/oil-tone/`。
-
-在 Codex 中，可以使用内置安装脚本：
+先把仓库克隆到本地：
 
 ```bash
-python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --repo oil-oil/oil-tone \
-  --path skills/oil-tone
+git clone https://github.com/KevinLi2004628/kevin-tone.git ~/Projects/kevin-tone
 ```
 
-也可以手动安装：
+再用符号链接把里面的 `skills/oil-tone` 文件夹装到 Claude Code 和 Codex。链接的是这一层文件夹，不是仓库根目录：
 
 ```bash
-git clone https://github.com/oil-oil/oil-tone.git
-cp -R oil-tone/skills/oil-tone ~/.codex/skills/oil-tone
+ln -s ~/Projects/kevin-tone/skills/oil-tone ~/.claude/skills/kevin-tone
+ln -s ~/Projects/kevin-tone/skills/oil-tone ~/.codex/skills/kevin-tone
 ```
 
-安装后，在下一轮任务中使用 `$oil-tone` 调用。
+文件夹名保留 `oil-tone`，是为了以后同步原作者的更新时少出冲突。
 
 ## 使用
 
-直接把 Skill 和写作任务放在一起：
-
 ```text
-使用 $oil-tone，把这份产品介绍改成可以直接发布的中文成稿。
+使用 $kevin-tone，把这份产品介绍改成可以直接发布的中文成稿。
 ```
 
 ```text
-使用 $oil-tone，检查这份 PPT 文案。保留技术细节，删除空泛标题和总结。
+使用 $kevin-tone，按照我的材料写一篇博客。不要编造个人经历。
 ```
 
-```text
-使用 $oil-tone，按照我的材料写一篇博客。不要编造个人经历。
-```
+在 Claude Code 里也可以直接说“用 kevin-tone 改一下这段文字”。
 
-如果我们准备把它改成自己的文风，可以 fork 仓库，再调整 `skills/oil-tone/SKILL.md` 中的叙述身份、称呼习惯和禁用表达。
+## 自定义规则
 
-## 脚本检查
+我自己的规则写在 `skills/oil-tone/references/overrides.md`，优先级高于 `SKILL.md` 原文。要删减或调整原作者的规则时，在这个文件里写“忽略”或“改为”，尽量不直接改 `SKILL.md`。
 
-Skill 附带一个只使用 Python 标准库的检查脚本。它会用 `WARN` 提醒你复核可能空泛或重复的表达，不会替你决定是否改写：
+## 检查脚本
+
+Skill 自带一个只用 Python 标准库的检查脚本，会标出值得复核的中文套话和夸张词，不会自动改写：
 
 ```bash
-python3 ~/.codex/skills/oil-tone/scripts/tone_lint.py draft.md
+python3 ~/.claude/skills/kevin-tone/scripts/tone_lint.py draft.md
+python3 ~/.claude/skills/kevin-tone/scripts/tone_lint.py --self-test
 ```
 
-运行脚本自检：
-
-```bash
-python3 ~/.codex/skills/oil-tone/scripts/tone_lint.py --self-test
-```
-
-表达自然且意思准确时可以保留。没有提示也不代表文章自然易读；脚本不能判断事实是否可靠，也不能代替通读和朗读检查。
+脚本只检查中文，也不能判断事实是否可靠，最终仍以通读为准。
 
 ## 仓库结构
 
 ```text
-oil-tone/
-├── assets/readme/hero.svg
+kevin-tone/
 ├── skills/oil-tone/
-│   ├── agents/openai.yaml
-│   ├── scripts/tone_lint.py
-│   └── SKILL.md
+│   ├── agents/openai.yaml        # Codex 显示名和默认提示
+│   ├── references/overrides.md   # 我的自定义规则
+│   ├── scripts/tone_lint.py      # 检查脚本
+│   └── SKILL.md                  # 原作者的写作规范
 ├── LICENSE
-└── README.md
+├── README.md
+└── README.en.md
 ```
-
-## 贡献
-
-如果你发现一类稳定出现的 AI 文案问题，可以提交 Issue 或 PR。请同时提供：
-
-1. 原句。
-2. 问题在哪里。
-3. 更自然、准确的改法。
-4. 这条规则适用和不适用的情况。
-
-这样可以避免为了修复一个例句，增加一条会伤害其他内容的机械规则。
-
-
----
-
-<p align="center">
-  <a href="https://studio.oiloil.org/?utm_source=github&utm_medium=readme&utm_campaign=oil-tone">
-    <img src="https://raw.githubusercontent.com/oil-oil/oil-studio-skill/main/assets/readme/creator-card.png" width="100%" alt="Oil Studio：给自媒体创作者的 Mac 录屏与口播精剪软件">
-  </a>
-</p>
-
-<p align="center">
-  <strong><a href="https://studio.oiloil.org/?utm_source=github&utm_medium=readme&utm_campaign=oil-tone">录屏、自动缩放、按文字剪口播、加字幕，一个 Mac App 搞定 → 了解 Oil Studio</a></strong>
-</p>
 
 ## License
 
 [MIT](./LICENSE)
-
-## 配置、依赖与使用边界
-
-文风规范不需要外部账号或 API Key；可选的检查脚本只使用 Python 标准库。支持能够读取 Markdown Skill 的 Agent。
-
-文风规则不提供事实依据；未确认经历不能写成事实。来源数值与计算矛盾时先核对，不因保留原文而延续错误。
-
-使用示例：
-
-```text
-用 oil-tone 润色这篇文章，保留事实和限制。
-```
-
-## GitHub 安装
-
-把 [仓库地址](https://github.com/oil-oil/oil-tone) 交给 Agent，要求按 README 安装；也可运行：
-
-```bash
-npx skills add oil-oil/oil-tone
-```
-
-安装后由宿主重新加载 Skill。

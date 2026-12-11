@@ -19,7 +19,7 @@ This project is modified from [oil-oil/oil-tone](https://github.com/oil-oil/oil-
 Clone the repository:
 
 ```bash
-git clone https://github.com/KevinLi2004628/kevin-tone.git ~/Projects/kevin-tone
+git clone https://github.com/171717Kevin/kevin-tone.git ~/Projects/kevin-tone
 ```
 
 Then symlink the inner `skills/oil-tone` folder (not the repository root) into Claude Code and Codex:

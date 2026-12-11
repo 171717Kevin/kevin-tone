@@ -20,7 +20,7 @@ kevin-tone 是一个写作规范 Skill，帮 AI 把中文或英文文案写得�
 先把仓库克隆到本地：
 
 ```bash
-git clone https://github.com/KevinLi2004628/kevin-tone.git ~/Projects/kevin-tone
+git clone https://github.com/171717Kevin/kevin-tone.git ~/Projects/kevin-tone
 ```
 
 再用符号链接把里面的 `skills/oil-tone` 文件夹装到 Claude Code 和 Codex。链接的是这一层文件夹，不是仓库根目录：

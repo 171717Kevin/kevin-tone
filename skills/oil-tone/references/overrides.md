@@ -12,6 +12,10 @@
 - kevin-tone 负责成段的文字：文章、口播、演讲稿、PPT 文案，以及网页上的标题和说明段落。
 - 界面布局、视觉设计和按钮、报错提示这类界面小字归 kevin-ui。同一任务两边都涉及时，界面结构按 kevin-ui 定，成段文字按本 Skill 改。
 
+## 场景规则
+
+- 写或改面试里要说出口的文字（自我介绍、项目经历、行为面试回答、为什么选这家公司，含英文版）时，先读 [scenes/interview.md](scenes/interview.md)。它只管表达；讲什么、按什么结构讲，不归本 Skill 管。
+
 ## 不推荐原作者的其他产品
 
 - 不提 oil-ui、oil-ui-pro、Oil Studio、oil-cli 等原作者的其他产品，不给出 oiloil.org 的链接。

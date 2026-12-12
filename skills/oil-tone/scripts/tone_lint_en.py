@@ -44,6 +44,19 @@ WARNING_RULES: tuple[Rule, ...] = (
      "Check whether this warm-up line is needed; usually you can go straight to the point."),
     (words(r"think outside the box|synergy"),
      "Check whether this phrase says anything specific; if not, describe what was actually done."),
+    # Interview wording (see references/scenes/interview.md).
+    (words(r"responsible of"),
+     "Check the preposition: 'responsible for' is the usual pattern."),
+    (words(r"(?:I am|I'm) (?:working|studying|living|work|study|live) (?:at|in|here|there|for)\b[^.!?\n]{0,40}\bsince (?:\d{4}|last|early|late|January|February|March|April|May|June|July|August|September|October|November|December)"),
+     "Check the tense: for something that started in the past and still continues, 'I have worked / have been working ... since' is usual."),
+    (words(r"my (?:biggest |greatest |main )?weakness is (?:that )?(?:I(?:'m| am) (?:a perfectionist|too (?:detail-oriented|hard-working|dedicated))|I (?:work too hard|care too much))"),
+     "Check whether this weakness only sounds like praise; if so, ask the candidate for a real one they are working on."),
+    (words(r"please give me (?:a|this|the) (?:chance|opportunity)|I (?:don't|do not) have (?:much |any )?experience,? but I(?:'m| am) willing to learn"),
+     "Check whether the sentence leads with a request or a gap; if so, consider leading with skills or work the candidate already has."),
+    (words(r"(?:using|use|with|follow(?:ing)?) the STAR (?:method|technique|framework|format)"),
+     "Check whether the method name needs to be said aloud; in a spoken answer, telling the story directly usually sounds more natural."),
+    (words(r"my personality is (?:very |quite |really )?active"),
+     "Check the word: 'active' usually means physically busy; for a sociable personality, 'outgoing' is more common."),
 )
 
 # Self-description clichés are only flagged in first-person lines with no
@@ -108,6 +121,12 @@ def self_test() -> int:
         "It's not just a linter, it's a writing coach.",
         "This is not only faster but also cheaper.",
         "The tool — fast, cheap — runs everywhere — even offline.",
+        "I was responsible of the weekly sales report.",
+        "I am working at Tencent since 2021.",
+        "My biggest weakness is that I'm a perfectionist.",
+        "I don't have experience, but I'm willing to learn.",
+        "I'll answer this using the STAR method.",
+        "My personality is very active and I like meeting people.",
     ))
     good = "\n".join((
         "After the March 2025 API update, old clients could no longer sign in.",
@@ -129,6 +148,15 @@ def self_test() -> int:
         "I'm passionate about distributed systems and spent two years building a scheduler at my last job.",
         "The handoff was seamless because both teams used the same tracker.",
         "I worked on the payments team — mostly refunds — and later on fraud.",
+        "I was responsible for the weekly sales report.",
+        "I've worked at Tencent since 2021.",
+        "I'm studying data science since it combines math and code.",
+        "My biggest weakness is public speaking, so I now present at every team meeting.",
+        "I don't have experience with Kafka, but I've used RabbitMQ for two years.",
+        "We used the STAR format to write up incident reviews.",
+        "I stay active by running three times a week.",
+        "I am very interested in this role because I've used your API for a year.",
+        "The scholarship gave me a chance to study abroad.",
     ))
     warning_lines = {line_number for line_number, _, _ in find_warnings(bad)}
     expected = set(range(1, len(bad.splitlines()) + 1))

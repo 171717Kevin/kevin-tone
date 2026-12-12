@@ -22,37 +22,48 @@ def words(pattern: str) -> re.Pattern[str]:
 
 
 WARNING_RULES: tuple[Rule, ...] = (
-    (words(r"stands? as a|serves? as a (?:testament|reminder)|(?:is|was) a testament to|a testament to"),
-     "Significance inflation. State the concrete fact or result instead."),
-    (words(r"(?:pivotal|crucial|vital|key|significant) (?:role|moment|milestone)|(?:underscores?|highlights?) (?:the|its|their) (?:importance|significance)|(?:enduring|lasting) legacy"),
-     "Check whether the importance claim is supported; otherwise say what actually happened."),
-    (words(r"delve[sd]?|delving|tapestry|realm|embark(?:s|ed)? on|navigate the complexities|ever-evolving|multifaceted|intricate interplay|seamless(?:ly)?|game[- ]changer|cutting[- ]edge|unlock(?:s|ing)? the (?:power|potential)|harness(?:es|ing)? the power"),
-     "Common AI vocabulary. Use the plain word for the specific thing or action."),
-    (words(r"in today's (?:fast-paced|digital|modern|ever-changing) (?:world|age|landscape)|in an (?:era|age) (?:of|where)|in the (?:modern|digital) (?:era|age)"),
-     "Stock opener. Start with the specific situation or skip the background."),
-    (words(r"it(?:'s| is) worth noting that|it(?:'s| is) important to (?:note|remember) that|needless to say|at the end of the day|when it comes to"),
-     "Filler signpost. Delete it unless it marks a real limit or contrast."),
-    (words(r"experts (?:say|agree|believe)|studies (?:show|suggest)|research (?:shows|suggests)|many people (?:believe|think|say)|it is widely (?:believed|known|recognized)|some (?:say|argue)"),
-     "Vague attribution. Name the source, or state it as your own judgment."),
-    (words(r"revolutionary|revolutioni[sz]e[sd]?|world-class|best-in-class|unparalleled|unmatched|next-level|100%|never fails|guaranteed"),
-     "Hype or absolute claim. Replace with a specific, supported effect and its limits."),
-    (words(r"I hope this helps|let me know if|great question|certainly!|as an AI|feel free to"),
-     "Chat residue. Remove it from finished copy."),
-    (words(r"the future (?:looks|is) bright|exciting times (?:lie )?ahead|only time will tell|in conclusion|to sum up"),
-     "Generic ending. End when the content is done, or close with a concrete next step."),
+    (words(r"stands? as a testament|serves? as a testament|(?:is|was) a testament to"),
+     "Check whether the significance claim is supported; if not, state the concrete fact or result."),
+    (words(r"(?:pivotal|crucial|vital) (?:role|moment)|(?:underscores?|highlights?) (?:the|its|their) (?:importance|significance)|(?:enduring|lasting) legacy"),
+     "Check whether the importance claim is supported; if not, say what actually happened."),
+    (words(r"delve[sd]?|delving|rich tapestry|navigate the complexities|ever-evolving|intricate interplay|unlock(?:s|ing)? the (?:power|potential)|harness(?:es|ing)? the power|game[- ]changer"),
+     "Common in AI-generated text. Check whether a plainer word fits; keep it if it is the precise term."),
+    (words(r"in today's (?:fast-paced|digital|modern|ever-changing) (?:world|age|landscape)|in an (?:era|age) (?:of|where)"),
+     "Check whether this opener adds information; if not, start with the specific situation."),
+    (words(r"it(?:'s| is) worth noting that|it(?:'s| is) important to note that|needless to say"),
+     "Check whether this signpost marks a real limit or contrast; if not, consider deleting it."),
+    (words(r"revolutionary|revolutioni[sz]e[sd]?|world-class|best-in-class|unparalleled|next-level|never fails"),
+     "Check whether this claim is supported; if not, replace it with a specific effect and its limits."),
+    (words(r"I hope this helps|great question|as an AI (?:language model|assistant|model)"),
+     "Check whether this is leftover chat text; if so, remove it from finished copy."),
+    (words(r"the future (?:looks|is) bright|exciting times (?:lie )?ahead|only time will tell"),
+     "Check whether the ending adds anything; if not, end on the last concrete fact or next step."),
     (words(r"may potentially|could possibly|might perhaps|may possibly"),
-     "Stacked hedges. Keep one qualifier that matches how certain the fact is."),
-    (words(r"simply put|in simple terms|let's dive in|let's break (?:it|this) down|without further ado"),
-     "Self-labeling or warm-up line. Go straight to the point."),
-    (words(r"passionate about|team player|hard[- ]working|go-getter|think outside the box|synergy|results-driven|detail-oriented"),
-     "Self-description cliché. Replace with a specific example of what you did."),
+     "Check whether both qualifiers are needed; usually one matches how certain the fact is."),
+    (words(r"let's dive in|without further ado"),
+     "Check whether this warm-up line is needed; usually you can go straight to the point."),
+    (words(r"think outside the box|synergy"),
+     "Check whether this phrase says anything specific; if not, describe what was actually done."),
 )
 
+# Self-description clichés are only flagged in first-person lines with no
+# concrete evidence (numbers or counted durations) on the same line.
+SELF_CLICHE_RE = re.compile(
+    r"\b(?:I am|I'm|I consider myself)\b.{0,30}\b(?:passionate|team player|hard[- ]working|go-getter|results-driven|detail-oriented)\b",
+    re.IGNORECASE,
+)
+EVIDENCE_RE = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|several) (?:years?|months?|weeks?|projects?|teams?|times)\b", re.IGNORECASE)
 CONTRAST_TEMPLATE_RE = re.compile(
     r"\b(?:not (?:just|only|merely|simply)\b.{2,60}\bbut\b|(?:isn't|is not|it's not|it is not) (?:just |only |merely )?.{2,60}[,;—-]\s*(?:it's|it is)\b)",
     re.IGNORECASE,
 )
 EM_DASH_RE = re.compile(r"—| -- ")
+# Vague attribution is skipped when the same line already names or cites a source.
+ATTRIBUTION_RE = re.compile(
+    r"\b(?:experts (?:say|agree|believe)|studies (?:show|suggest)|research (?:shows|suggests)|it is widely (?:believed|known|recognized))\b",
+    re.IGNORECASE,
+)
+SOURCE_RE = re.compile(r"according to|\b(?:19|20)\d{2}\b|\[\d+\]|https?://", re.IGNORECASE)
 
 
 def find_warnings(text: str) -> list[tuple[int, str, str]]:
@@ -62,14 +73,18 @@ def find_warnings(text: str) -> list[tuple[int, str, str]]:
         for pattern, fix in WARNING_RULES:
             if pattern.search(line):
                 matches.append((line_number, line, fix))
+        if ATTRIBUTION_RE.search(line) and not SOURCE_RE.search(line):
+            matches.append((line_number, line, "Check that a source is named nearby; if not, name it or state it as your own judgment."))
+        if SELF_CLICHE_RE.search(line) and not EVIDENCE_RE.search(line):
+            matches.append((line_number, line, "Check whether a concrete example backs this self-description; keep it if one does."))
         if CONTRAST_TEMPLATE_RE.search(line):
             contrast_hits.append((line_number, line))
-        if len(EM_DASH_RE.findall(line)) >= 2:
-            matches.append((line_number, line, "Several dashes in one sentence. Split it or use commas and periods."))
+        if len(EM_DASH_RE.findall(line)) >= 3:
+            matches.append((line_number, line, "Check whether this many dashes are needed; splitting the sentence may read more easily."))
     if len(contrast_hits) >= 2:
         hint = (
             f"Repeated 'not X, but Y' / 'it's not X, it's Y' contrasts ({len(contrast_hits)} times). "
-            "Unless the contrast matters, state what it is directly."
+            "Check whether each contrast matters; if not, state what it is directly."
         )
         matches.extend((line_number, line, hint) for line_number, line in contrast_hits)
     matches.sort(key=lambda item: item[0])
@@ -84,11 +99,11 @@ def self_test() -> int:
         "In today's fast-paced world, teams need to move quickly.",
         "It's worth noting that the API changed last week.",
         "Experts agree that this approach is more reliable.",
-        "Our revolutionary tool is 100% accurate.",
+        "Our revolutionary tool is accurate in every case.",
         "I hope this helps! Let me know if you have questions.",
         "The future looks bright for the project.",
         "This change may potentially affect older clients.",
-        "Simply put, the cache stores recent results.",
+        "Without further ado, here is the cache design.",
         "I am a passionate team player with strong skills.",
         "It's not just a linter, it's a writing coach.",
         "This is not only faster but also cheaper.",
@@ -103,6 +118,17 @@ def self_test() -> int:
         "I led a team of four and cut build time from 20 to 6 minutes.",
         "The script reads the file and prints each warning on its own line.",
         "It is not ready yet, so we kept the old endpoint.",
+        "When it comes to caching, Redis is the default choice for most teams.",
+        "TCP guarantees in-order delivery; UDP does not.",
+        "All 100% of the unit tests passed on the first run.",
+        "Feel free to reach out if the build breaks again.",
+        "The project's key milestone was shipping the iOS app in March.",
+        "In conclusion, the data supports the first hypothesis.",
+        "Many people think the deadline is Friday, but the email says Monday.",
+        "Research shows, according to a 2023 Stanford survey, that remote teams ship faster.",
+        "I'm passionate about distributed systems and spent two years building a scheduler at my last job.",
+        "The handoff was seamless because both teams used the same tracker.",
+        "I worked on the payments team — mostly refunds — and later on fraud.",
     ))
     warning_lines = {line_number for line_number, _, _ in find_warnings(bad)}
     expected = set(range(1, len(bad.splitlines()) + 1))
